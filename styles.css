@@ -1,40 +1,62 @@
 @import url("https://use.typekit.net/xsd7wls.css");
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-color: #532422;
+/* Theme tokens: dark is the default; system preference applies until a theme is chosen. */
+:root {
+    color-scheme: dark;
+    --bg-color: #17191d;
     --text-color: #e9c4c2;
-    --body-text-color: white;
-    --body-text-color-o: black;
-    --primary-color: rgb(35, 35, 35);
-    --primary-color-o: rgb(180, 180, 180);
+    --work-accent: #e9c4c2;
+    --body-text-color: #f1efed;
+    --body-text-color-o: #111214;
+    --primary-color: #101114;
+    --primary-color-o: #b8b8b8;
     --navbar-color-dark: #e9c4c2;
-    --navbar-color-light: #532422;
-  }
+    --navbar-color-light: #17191d;
+
 }
 
-/* Dark theme */
-[data-theme="dark"] {
-    --bg-color: #532422;
-    --text-color: #e9c4c2;
-    --body-text-color: white;
-    --body-text-color-o: black;
-    --primary-color: rgb(35, 35, 35);
-    --primary-color-o: rgb(180, 180, 180);
-    --navbar-color-dark: #e9c4c2;
-    --navbar-color-light: #532422;
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+        color-scheme: light;
+        --bg-color: #532422;
+        --text-color: #e9c4c2;
+        --work-accent: #532422;
+        --body-text-color: #171717;
+        --body-text-color-o: #ffffff;
+        --primary-color: #eaeaea;
+        --primary-color-o: #232323;
+        --navbar-color-dark: #532422;
+        --navbar-color-light: #e9c4c2;
+
+    }
 }
-  
-/* Light mode */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #17191d;
+    --text-color: #e9c4c2;
+    --work-accent: #e9c4c2;
+    --body-text-color: #f1efed;
+    --body-text-color-o: #111214;
+    --primary-color: #101114;
+    --primary-color-o: #b8b8b8;
+    --navbar-color-dark: #e9c4c2;
+    --navbar-color-light: #17191d;
+
+}
+
 [data-theme="light"] {
+    color-scheme: light;
     --bg-color: #532422;
     --text-color: #e9c4c2;
-    --body-text-color: black;
-    --body-text-color-o: white;
-    --primary-color: white;
-    --primary-color-o: rgb(35, 35, 35);
+    --work-accent: #532422;
+    --body-text-color: #171717;
+    --body-text-color-o: #ffffff;
+    --primary-color: #eaeaea;
+    --primary-color-o: #232323;
     --navbar-color-dark: #532422;
     --navbar-color-light: #e9c4c2;
+
 }
 
 html{
@@ -115,6 +137,8 @@ button:hover{
     color: white;
     text-shadow: none;
 }
+
+.navbarTop .theme-btn { color: var(--text-color); }
 
 .logo{
     display: flex;
@@ -930,3 +954,334 @@ footer{
   }
 }
   
+
+/* =========================================================
+   MY WORK — Phase 1 project gallery
+   Scoped to this page so the other pages keep their layout.
+   ========================================================= */
+.my-work-page { background: var(--primary-color); }
+.my-work-page .logo a { margin-left: 2rem; }
+
+.my-work-content {
+    width: min(100% - 12vw, 1440px);
+    min-height: 62vh;
+    margin: 0 auto;
+    padding: clamp(4rem, 8vw, 8rem) 0 clamp(5rem, 9vw, 9rem);
+    box-sizing: border-box;
+    color: var(--body-text-color);
+}
+
+.my-work-header { margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+
+.my-work-eyebrow, .my-work-bottom-note, .project-detail-kicker {
+    margin: 0;
+    color: var(--work-accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.my-work-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 1.2rem;
+}
+
+.my-work-heading-row h1 {
+    margin: 0;
+    color: var(--body-text-color);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 500;
+    letter-spacing: -0.075em;
+    line-height: 0.95;
+}
+
+.heading-period { color: var(--work-accent); }
+
+.my-work-intro {
+    max-width: 22rem;
+    margin: 0 0 0.55rem;
+    color: color-mix(in srgb, var(--body-text-color) 66%, transparent);
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    line-height: 1.7;
+}
+
+.my-work-header-rule {
+    height: 1px;
+    margin-top: 2.2rem;
+    background: color-mix(in srgb, var(--body-text-color) 18%, transparent);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.2rem, 2.4vw, 2.5rem);
+    row-gap: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+.project-card { min-width: 0; cursor: pointer; outline-offset: 7px; }
+.project-card:focus-visible { outline: 2px solid var(--work-accent); }
+
+.project-card-media {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 4 / 3;
+    background: #1a1c21;
+    border-radius: 2px;
+}
+
+.project-card-media::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    border: 1px solid color-mix(in srgb, white 8%, transparent);
+    pointer-events: none;
+}
+
+.project-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 450ms ease;
+}
+
+.project-card-index {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    color: rgba(255,255,255,.82);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-shadow: 0 1px 8px rgba(0,0,0,.4);
+}
+
+.project-card-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+.project-card-caption h2 {
+    margin: 0;
+    color: var(--body-text-color);
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: -.025em;
+    line-height: 1.35;
+    transition: color 250ms ease;
+}
+
+.project-card-caption p {
+    flex: 0 0 auto;
+    margin: 0;
+    color: color-mix(in srgb, var(--body-text-color) 55%, transparent);
+    font-size: .72rem;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.project-card-caption p span { color: var(--work-accent); padding: 0 .15rem; }
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover .project-card-media img { transform: scale(1.045); filter: brightness(1.07); }
+    .project-card:hover .project-card-caption h2 { color: var(--work-accent); }
+}
+
+.my-work-bottom-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(4rem, 8vw, 8rem);
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--body-text-color) 18%, transparent);
+    color: color-mix(in srgb, var(--body-text-color) 45%, transparent);
+}
+
+/* Prepared project media slots for Phase 2. */
+.project-detail-content {
+    display: grid;
+    grid-template-columns: minmax(14rem, .72fr) minmax(0, 1.5fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: start;
+}
+.project-detail-intro { max-width: 38rem; }
+.project-detail-intro h2 {
+    margin: .8rem 0 1.2rem;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: 1;
+}
+.project-detail-intro h3 { margin: 0 0 1.5rem; font-size: 1.2rem; font-weight: 500; }
+.project-detail-intro p {
+    color: color-mix(in srgb, var(--body-text-color) 76%, transparent);
+    font-size: .95rem;
+    line-height: 1.85;
+}
+.project-media-slot { min-width: 0; overflow: hidden; background: #191b20; aspect-ratio: 16 / 9; }
+.project-media-slot iframe, .project-media-slot video {
+    display: block; width: 100%; height: 100%; min-height: 100%; border: 0;
+}
+.project-media-placeholder {
+    display: grid; width: 100%; height: 100%; min-height: 12rem; place-items: center;
+    color: rgba(255,255,255,.5); font-size: .7rem; letter-spacing: .18em;
+}
+.project-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.project-media-slot--game { aspect-ratio: 16 / 9; min-height: 20rem; }
+.project-external-link a { color: var(--work-accent); }
+
+@media (max-width: 1050px) {
+    .my-work-content { width: min(100% - 8vw, 1100px); }
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 3rem; }
+    .project-detail-content { grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr); }
+}
+
+@media (max-width: 650px) {
+    .my-work-content { width: calc(100% - 2.5rem); padding-top: 3.5rem; padding-bottom: 4.5rem; }
+    .my-work-heading-row { display: block; }
+    .my-work-heading-row h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+    .my-work-intro { max-width: 19rem; margin-top: 1.2rem; }
+    .my-work-header-rule { margin-top: 1.7rem; }
+    .project-grid { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+    .project-card-caption { align-items: flex-start; }
+    .project-card-caption h2 { font-size: 1.1rem; }
+    .project-card-caption p { max-width: 45%; font-size: .68rem; }
+    .my-work-bottom-note { font-size: .62rem; }
+    .project-detail-content { grid-template-columns: minmax(0, 1fr); }
+    .project-media-grid { grid-template-columns: minmax(0, 1fr); }
+    .project-media-slot--game { min-height: 14rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card-media img, .project-card-caption h2 { transition: none; }
+}
+
+
+/* =========================================================
+   MY WORK — Phase 2 expanding project overlay
+   ========================================================= */
+.project-overlay {
+    position: fixed;
+    z-index: 500;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--primary-color);
+    color: var(--body-text-color);
+    transform-origin: top left;
+    opacity: 0;
+    transition: transform 650ms cubic-bezier(.2,.75,.2,1), opacity 350ms ease;
+    scrollbar-gutter: stable;
+}
+.project-overlay.is-open { opacity: 1; transform: none !important; }
+.project-overlay[hidden] { display: none; }
+.project-overlay-inner {
+    width: min(100% - 12vw, 1440px);
+    min-height: 100%;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 3vw, 3rem) 0 2rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.project-overlay-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding-bottom: 1.2rem; border-bottom: 1px solid color-mix(in srgb, var(--body-text-color) 20%, transparent);
+}
+.project-overlay-count, .project-overlay-footer {
+    color: color-mix(in srgb, var(--body-text-color) 55%, transparent);
+    font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.project-overlay-actions { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 2rem); }
+.project-overlay-actions button {
+    background: transparent; color: var(--work-accent);
+    font: inherit; font-size: .78rem; letter-spacing: .04em;
+}
+.project-overlay-actions button:hover { color: var(--body-text-color); }
+.project-overlay-close { margin-left: clamp(.3rem, 1.5vw, 1.5rem); }
+.project-overlay-close span { margin-left: .35rem; font-size: 1.35rem; vertical-align: -2px; }
+.project-overlay-content { flex: 1; padding: clamp(3rem, 8vw, 8rem) 0; }
+.project-overlay-content .project-detail-content {
+    grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 6vw, 7rem);
+}
+.project-overlay-content .project-detail-intro { position: sticky; top: 2rem; }
+.project-overlay-content .project-detail-intro h2 { font-size: clamp(3rem, 6vw, 6.5rem); }
+.project-overlay-content .project-media-slot { background: #08090b; }
+.project-overlay-content .project-media-slot--game { min-height: min(65vh, 760px); aspect-ratio: 16 / 10; }
+.project-overlay-content .project-media-slot--game iframe { min-height: min(65vh, 760px); }
+.project-overlay-content .project-media-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.project-overlay-footer { display: flex; justify-content: space-between; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--body-text-color) 20%, transparent); }
+body.project-overlay-open { overflow: hidden; }
+
+@media (max-width: 800px) {
+    .project-overlay-inner { width: calc(100% - 2.5rem); }
+    .project-overlay-content .project-detail-content { grid-template-columns: minmax(0, 1fr); }
+    .project-overlay-content .project-detail-intro { position: static; }
+    .project-overlay-content .project-detail-intro h2 { font-size: clamp(2.8rem, 12vw, 5rem); }
+    .project-overlay-content .project-media-slot--game, .project-overlay-content .project-media-slot--game iframe { min-height: 55vh; }
+}
+@media (max-width: 520px) {
+    .project-overlay-toolbar { align-items: flex-start; }
+    .project-overlay-actions { gap: .7rem; }
+    .project-overlay-actions button { font-size: .68rem; }
+    .project-overlay-count { padding-top: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-overlay { transition: none; }
+}
+
+/* Phase 3 — project-specific presentation, without new artwork. */
+.project-overlay[data-project="showreel-2026"] { --primary-color: #101114; --body-text-color: #f1efed; --work-accent: #e9c4c2; color-scheme: dark; }
+.project-overlay[data-project="deathtrip"] { --primary-color: #141110; --body-text-color: #f4eeea; --work-accent: #dca59b; color-scheme: dark; }
+.project-overlay[data-project="remembrance"] { --primary-color: #111515; --body-text-color: #e1e7e2; --work-accent: #a9bdb0; color-scheme: dark; }
+.project-overlay-toolbar { position: sticky; top: 0; z-index: 5; background: var(--primary-color); padding: 1rem 0; }
+.project-overlay-actions button:disabled { opacity: .35; cursor: default; }
+.project-overlay button:focus-visible, .project-overlay a:focus-visible { outline: 2px solid var(--work-accent); outline-offset: 5px; }
+.project-overlay-footer button { background: transparent; color: var(--work-accent); font: inherit; text-align: left; }
+.project-overlay-footer button:disabled { opacity: .35; cursor: default; }
+.project-overlay[data-project="showreel-2026"] .project-detail-content,
+.project-overlay[data-project="deathtrip"] .project-detail-content,
+.project-overlay[data-project="remembrance"] .project-detail-content { display: flex; flex-direction: column; align-items: stretch; gap: clamp(2rem, 5vw, 5rem); }
+.project-overlay[data-project="showreel-2026"] .project-detail-intro,
+.project-overlay[data-project="deathtrip"] .project-detail-intro,
+.project-overlay[data-project="remembrance"] .project-detail-intro { position: static; max-width: none; }
+.project-overlay[data-project="showreel-2026"] .project-detail-content { max-width: 1100px; margin: auto; gap: 2rem; }
+.project-overlay[data-project="showreel-2026"] .project-detail-intro h2 { font-size: clamp(2.5rem, 5vw, 5rem); margin-bottom: 0; }
+.project-overlay .project-detail-intro .project-detail-kicker { color: var(--work-accent); font-size: .7rem; }
+.project-overlay[data-project="deathtrip"] .deathtrip-hero h2 { font-size: clamp(3.5rem, 12vw, 11rem); line-height: .9; letter-spacing: -.075em; }
+.deathtrip-hero h3 { font-size: clamp(1.1rem, 2.5vw, 2rem); color: var(--work-accent); }
+.project-figure { margin: 0; min-width: 0; }
+.project-figure figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: .8rem; font-size: .75rem; color: var(--work-accent); }
+.deathtrip-story, .deathtrip-social { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 7vw, 7rem); align-items: start; padding: 2rem 0; border-top: 1px solid #ffffff24; }
+.deathtrip-story h3, .deathtrip-social h3 { font-size: clamp(2rem, 4vw, 4rem); font-weight: 500; letter-spacing: -.05em; margin: .7rem 0; }
+.deathtrip-story p:not(.project-detail-kicker), .deathtrip-social p:not(.project-detail-kicker) { line-height: 1.85; color: #d1c6c0; }
+.deathtrip-images { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem, 3vw, 3rem); align-items: start; }
+.deathtrip-image-wide { grid-column: 1 / -1; }
+.project-image-slot { aspect-ratio: 4/3; background: #211c1a; overflow: hidden; }
+.deathtrip-image-wide .project-image-slot { aspect-ratio: 16/9; }
+.project-image-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.deathtrip-social .project-figure { width: min(100%, 320px); justify-self: center; }
+.deathtrip-social .project-media-slot { aspect-ratio: 9/16; }
+.project-overlay[data-project="remembrance"] .project-detail-content { max-width: 1150px; margin: auto; gap: 2rem; }
+.project-overlay[data-project="remembrance"] .project-detail-intro { text-align: center; padding: 2rem 0; }
+.project-overlay[data-project="remembrance"] .project-detail-intro h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.035em; font-size: clamp(2.4rem, 8vw, 7rem); overflow-wrap: anywhere; }
+.project-overlay[data-project="remembrance"] .project-detail-intro p:not(.project-detail-kicker) { max-width: 40rem; margin: 1.5rem auto 0; }
+.project-overlay[data-project="remembrance"] .project-media-slot--game { border: 1px solid #a9bdb044; box-sizing: border-box; }
+.project-overlay[data-project="remembrance"] .project-external-link { text-align: center; margin: 0; }
+@media (max-width: 700px) { .deathtrip-story, .deathtrip-social, .deathtrip-images { grid-template-columns: minmax(0,1fr); } .project-overlay[data-project="remembrance"] .project-media-slot--game, .project-overlay[data-project="remembrance"] .project-media-slot--game iframe { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .project-card-media img, .project-card-caption h2 { transition: none; } }

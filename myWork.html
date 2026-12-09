@@ -3,228 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#101114">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
-
-    <title>Tristan H. Auve</title>
+    <title>My Work</title>
 </head>
-<body>
-
-    <!-- Navbar -->
-    <nav class="navbarTop" id="stickyNavbarTop">
-        <div class="logo">
-            <!-- Permanent Trigger Button for the Side Drawer -->
-            <button id="side-nav-toggle" class="side-nav-toggle" aria-label="Toggle menu">
-                <span class="side-hamburger"></span>
-            </button>
-            <a href="index.html">Tristan H. Auve</a>
-        </div>
-      
-        <button class="nav-toggle" aria-label="toggle navigation">
+<body class="my-work-page">
+    <nav class="navbarTop" id="stickyNavbarTop" aria-label="Main navigation">
+        <div class="logo"><a href="index.html">Tristan H. Auve</a></div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
             <span class="hamburger"></span>
         </button>
-      
         <ul id="navMenu">
             <li><a href="aboutMe.html">About me</a></li>
-            <li><a href="myWork.html">My work</a></li>
+            <li><a href="myWork.html" aria-current="page">My work</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light theme">
-                <span class="theme-button">Theme</span>
-            </button>
+            <li><button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark/light theme"><span class="theme-button">Theme</span></button></li>
         </ul>
     </nav>
 
-    <div class="main-layout"> <!-- /main-layout -->
+    <main class="my-work-content">
+        <header class="my-work-header">
+            <p class="my-work-eyebrow">PORTFOLIO / SELECTED PROJECTS</p>
+            <div class="my-work-heading-row">
+                <h1>My work<span class="heading-period">.</span></h1>
+                <p class="my-work-intro">A collection of projects, experiments and things I've made.</p>
+            </div>
+            <div class="my-work-header-rule" aria-hidden="true"></div>
+        </header>
 
-        <div class="side-nav-wrapper">
-
-             <!-- Side Navbar -->
-            <nav class="myWorkNavbarSide" id="myWorkSidebar">
-                <ul class="myWorkNavlinks">
-                <li><a href="#dashboard">Dashboard</a></li>
-    
-                <!-- Dropdown Parent -->
-                <li class="dropdown-parent">
-                    <a href="#films">Films</a>
-                    <ul class="myWorkNavbardropdown">
-                        <li><a href="#deathtrip">Deathtrip</a></li>
-                    </ul>
-                </li>
-                
-                <li><a href="#logo-animation">Logo Animation</a></li>
-                <li><a href="#game-remembrance">Remembrance</a></li>
-
-                </ul>
-            </nav>   
-        </div>
-       
-        <main class="page-content">
-
-            <section id="dashboard">
-                <div class="container">
-                    <div class="box">
-                        <h1>My work</h1>
-                        <h2>
-
-                        </h2>
-                    </div>
+        <!-- Replace these thumbnail files with your own images; see Media/Projects/README.md. -->
+        <section class="project-grid" aria-label="Selected projects">
+            <article class="project-card" data-project-id="showreel-2026" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Showreel — 2026 project">
+                <div class="project-card-media">
+                    <img src="Media/Projects/Thumbnails/showreel-2026-thumbnail.png" alt="Placeholder artwork for Showreel 2026" loading="lazy" width="1200" height="900">
+                    <span class="project-card-index" aria-hidden="true">01</span>
                 </div>
-            </section>
+                <div class="project-card-caption">
+                    <h2>Showreel — 2026</h2>
+                    <p>Video production <span aria-hidden="true">/</span> 2026</p>
+                </div>
+            </article>
 
-            <section>
-                <div class="container-project" id="container-showreel">
-                    <div class="box-project">
-                        <h1>Showreel - 2026</h1>
-                        <p>
+            <article class="project-card" data-project-id="deathtrip" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Deathtrip project">
+                <div class="project-card-media">
+                    <img src="Media/Projects/Thumbnails/deathtrip-thumbnail.png" alt="Placeholder artwork for Deathtrip" loading="lazy" width="1200" height="900">
+                    <span class="project-card-index" aria-hidden="true">02</span>
+                </div>
+                <div class="project-card-caption">
+                    <h2>Deathtrip</h2>
+                    <p>Film &amp; campaign</p>
+                </div>
+            </article>
 
-                        </p>
+            <article class="project-card" data-project-id="logo-animation" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Logo Animation project">
+                <div class="project-card-media">
+                    <img src="Media/Projects/Thumbnails/logo-animation-thumbnail.png" alt="Placeholder artwork for the After Effects logo animation" loading="lazy" width="1200" height="900">
+                    <span class="project-card-index" aria-hidden="true">03</span>
+                </div>
+                <div class="project-card-caption">
+                    <h2>Logo Animation</h2>
+                    <p>Motion graphics</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project-id="remembrance" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Remembrance project">
+                <div class="project-card-media">
+                    <img src="Media/Projects/Thumbnails/remembrance-thumbnail.png" alt="Placeholder artwork for Remembrance" loading="lazy" width="1200" height="900">
+                    <span class="project-card-index" aria-hidden="true">04</span>
+                </div>
+                <div class="project-card-caption">
+                    <h2>Remembrance</h2>
+                    <p>Game development</p>
+                </div>
+            </article>
+        </section>
+
+        <div class="my-work-bottom-note">
+            <span>MORE PROJECTS</span>
+            <span>WILL APPEAR HERE</span>
+        </div>
+
+        <!-- Project templates are cloned into the overlay when opened. -->
+        <template id="project-template-showreel" data-project-template="showreel-2026">
+            <article class="project-detail-content">
+                <header class="project-detail-intro">
+                    <p class="project-detail-kicker">VIDEO PRODUCTION / 2026</p>
+                    <h2>Showreel — 2026</h2>
+                </header>
+                <div class="project-media-slot project-media-slot--video" data-media-slot="showreel-video">
+                    <!-- Replace this placeholder with the showreel video embed. -->
+                    <iframe width="560" height="315" 
+                        src="https://www.youtube.com/embed/9zKvIMQNuy8?si=J83G-IL1m5ztFS5j" 
+                        title="YouTube video player" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+            </article>
+        </template>
+
+        <template id="project-template-deathtrip" data-project-template="deathtrip">
+            <article class="project-detail-content deathtrip-detail">
+                <header class="project-detail-intro deathtrip-hero">
+                    <p class="project-detail-kicker">FILM / CAMPAIGN</p>
+                    <h2>Deathtrip</h2>
+                    <h3>Kjenner du fortsatt veien i fylla?</h3>
+                </header>
+                <figure class="project-figure">
+                    <div class="project-media-slot project-media-slot--video" data-media-slot="deathtrip-main-video">
+                        <!-- <div class="project-media-placeholder">MAIN CAMPAIGN FILM</div> -->
+                        <iframe width="560" height="315" 
+                            src="https://www.youtube.com/embed/W2Ja3_muYbM?si=vVYFKQI2py2YrNNM" 
+                            title="YouTube video player" frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                        </iframe>
                     </div>
-                    <div class="box-project" id="deathtrip-videos">
-                        <iframe 
-                        width="560" 
-                        height="315" 
-                        name="Showreel"
-                        src="https://www.youtube.com/embed/9zKvIMQNuy8?si=RKahqmsaIj_zqztx" 
-                        title="YouTube video player" 
-                        frameborder="0" 
+                    <figcaption>Main campaign film <span>01:31</span></figcaption>
+                </figure>
+                <section class="deathtrip-story">
+                    <div>
+                        <!-- <p class="project-detail-kicker">01 / THE CAMPAIGN</p> -->
+                        <h3>The idea.</h3>
+                    </div>
+                    <div><p>Deathtrip is a norwegian attitude campaign where schools all over the world compete to make the best campaign. The theme is to stop young people driving under the influence.</p>
+                    <p>In my group, I had multiple roles. I played as an actor in our films, helped develop the core idea and produce a storyboard, as well as editing the main film and the SoMe film.</p></div>
+                </section>
+                <section class="deathtrip-images" aria-label="Campaign imagery">
+                    <!-- Replace each placeholder div with your own img element. -->
+                    <figure class="project-figure deathtrip-image-wide"><div class="project-image-slot" data-media-slot="deathtrip-image-1"><div class="project-media-placeholder">IMAGE 01</div></div><figcaption>Campaign imagery <span>01</span></figcaption></figure>
+                    <figure class="project-figure"><div class="project-image-slot" data-media-slot="deathtrip-image-2"><div class="project-media-placeholder">IMAGE 02</div></div><figcaption>Campaign imagery <span>02</span></figcaption></figure>
+                    <figure class="project-figure"><div class="project-image-slot" data-media-slot="deathtrip-image-3"><div class="project-media-placeholder">IMAGE 03</div></div><figcaption>Campaign imagery <span>03</span></figcaption></figure>
+                </section>
+                <section class="deathtrip-social">
+                    <div>
+                        <!-- <p class="project-detail-kicker">02 / SOCIAL MEDIA</p> -->
+                        <h3>A shorter format.</h3><p>The shorter edit was made to be published on social media platforms such as TikTok and Instagram. It is just 15 seconds long but still maintains the core concept of our campaign.</p></div>
+                    <figure class="project-figure"><div class="project-media-slot project-media-slot--video" data-media-slot="deathtrip-social-video"><iframe 
+                        src="https://youtube.com/embed/3-E6DQA9yrg"
+                        loading="lazy"
+                        name="Deathtrip-SoMe"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                         referrerpolicy="strict-origin-when-cross-origin" 
-                        allowfullscreen></iframe>
+                        title="YouTube video player" 
+                        allowfullscreen
+                        frameborder="0">
+                    </iframe></div><figcaption>Social media edit <span>00:15</span></figcaption></figure>
+                </section>
+            </article>
+        </template>
+
+        <template id="project-template-logo-animation" data-project-template="logo-animation">
+            <article class="project-detail-content">
+                <header class="project-detail-intro">
+                    <p class="project-detail-kicker">MOTION GRAPHICS</p>
+                    <h2>After Effects Logo Animation</h2>
+                    <p>This is a simple little After Effects animation I made. I made it mainly to have an intro to the showreel.</p>
+                </header>
+                <div class="project-media-slot project-media-slot--video" data-media-slot="logo-animation-video">
+                    <!-- Add the logo animation video embed here. -->
+                    <iframe src="Media/Logo/Name_logo.mp4" frameborder="0"></iframe>
+                </div>
+            </article>
+        </template>
+
+        <template id="project-template-remembrance" data-project-template="remembrance">
+            <article class="project-detail-content">
+                <header class="project-detail-intro">
+                    <p class="project-detail-kicker">GAME DEVELOPMENT / GODOT 4.5</p>
+                    <h2>Remembrance</h2>
+                    <p>Remembrance is a game I made all by myself in the span of a month. Everything; the idea, the assets, and the code, is made by me.</p>
+                </header>
+                <div class="project-media-slot project-media-slot--game" data-media-slot="remembrance-game">
+                    <iframe title="Play Remembrance" src="https://itch.io/embed-upload/19152730?color=333333" loading="lazy" allowfullscreen></iframe>
+                </div>
+                <p class="project-external-link"><a href="https://itch.io/embed-upload/19152730?color=333333" target="_blank" rel="noopener noreferrer">Open the game in a new tab</a></p>
+            </article>
+        </template>
+
+        <section class="project-overlay" id="projectOverlay" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true" hidden>
+            <div class="project-overlay-inner">
+                <div class="project-overlay-toolbar">
+                    <span class="project-overlay-count" id="projectOverlayCount">01 / 04</span>
+                    <div class="project-overlay-actions">
+                        <button class="project-overlay-nav" id="projectPrevious" type="button" aria-label="Previous project">Previous</button>
+                        <button class="project-overlay-nav" id="projectNext" type="button" aria-label="Next project">Next</button>
+                        <button class="project-overlay-close" id="projectClose" type="button" aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
                     </div>
                 </div>
-            </section>
-
-            <section id="films">
-
-            </section>
-
-            <section id="deathtrip">
-                <div style="margin-bottom: 20vh;" class="container-project">
-                    <div class="box-project-deathtrip">
-                        <h1>Deathtrip</h1>
-                        <h2 style="margin-top: -2rem;">Kjenner du fortsatt veien i fylla?</h2>
-                        <p>
-                            Deathtrip is a norwegian attitude campaign where schools all over the
-                            world compete to make the best campaign. The theme is to stop young
-                            people driving under the influence.
-                            <br><br>
-                            In my group, I had multiple roles.
-                            I played as an actor in our films, helped develop the core idea
-                            and produce a storyboard, as well as
-                            editing the main film and the SoMe film.
-                            <br><br>
-                            To the right you can see the two videos I edited. The top video is the main
-                            film we made which is 1 minute and 31 seconds long. The other video is
-                            a shorter edit of the main video made to be published on social media platforms
-                            such as TikTok and Instagram. It is just 15 seconds long but still maintains the
-                            core concept of our campaign.
-                        </p>
-                    </div>
-                    <div class="box-project" id="deathtrip-videos">
-                        <iframe 
-                            width="560" 
-                            height="315" 
-                            name="Deathtrip"
-                            src="https://www.youtube-nocookie.com/embed/W2Ja3_muYbM" 
-                            title="YouTube video player" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            referrerpolicy="strict-origin-when-cross-origin" 
-                            allowfullscreen>
-                        </iframe>
-
-                        <iframe 
-                            src="https://youtube.com/embed/3-E6DQA9yrg"
-                            loading="lazy"
-                            name="Deathtrip-SoMe"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            referrerpolicy="strict-origin-when-cross-origin" 
-                            title="YouTube video player" 
-                            allowfullscreen
-                            frameborder="0">
-                        </iframe>
-                    </div>
+                <div class="project-overlay-content" id="projectOverlayContent"></div>
+                <div class="project-overlay-footer">
+                    <button type="button" id="projectBackGallery">Back to selected work</button>
+                    <button type="button" id="projectFooterNext">Next project</button>
                 </div>
-            </section>
-
-            <section id="logo-animation">
-                <div class="container-project">
-                    <div class="box-project">
-                        <h1>After Effects logo animation</h1>
-                        <p>
-                            This is a simple little after effects animation I made.
-                            I made it mainly to have an intro to the showreel you see at the top.
-                        </p>
-                    </div>
-                    <div class="box-project" id="deathtrip-videos">
-                        <iframe
-                        width="560"
-                        height="315"
-                        src="Media/Logo/Tristan_logo.mp4" 
-                        frameborder="0"></iframe>
-                    </div>
-                </div>
-            </section>
-
-            <div style="height: 20vh;"></div>
-
-            <section id="game-remembrance">
-                <div class="container-project">
-                    <div class="box-project">
-                        <h1>Remembrance - game made in Godot 4.5</h1>
-                        <p>
-                            Remembrance is a game I made all by myself in the span of a month.
-                            Everything; the idea, the assets, and the code, is made by me. 
-                        </p>
-                    </div>
-                </div>
-
-                <div class="gameMain">
-                    <div class="gameMainBox">
-                        <div class="gameMainBox_embed">
-                            <iframe 
-                                frameborder="0" 
-                                src="https://itch.io/embed-upload/19152730?color=333333" 
-                                allowfullscreen="" 
-                                width="1280" 
-                                height="740">
-                                <a href="https://mcozelot.itch.io/remembrance">Play Remembrance on itch.io</a>
-                            </iframe>
-                        </div>
-
-                        <!-- Download button -->
-                        <div class="gameMainBox_download-container">
-                            <div class="gameMainBox_download-boks">
-                                
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-    </div> <!-- /main-layout -->
+            </div>
+        </section>
+    </main>
 
     <footer>
         <div class="footerMain">
-            <div class="footerMainBox" id="footer_1">
-                <p>tristan.h.auve@gmail.com</p>
-            </div>
-            <div class="footerMainBox" id="footer_2">
-                <p>+47 406 38 818</p>
-            </div>
+            <div class="footerMainBox" id="footer_1"><p>tristan.h.auve@gmail.com</p></div>
+            <div class="footerMainBox" id="footer_2"><p>+47 40 63 88 18</p></div>
             <div class="footerMainBox" id="footer_3">
-                <p>
-                    <a class="footerMainBox_nav" href="index.html">Home</a>
-                </p>
-                <p>
-                    <a class="footerMainBox_nav" href="aboutMe.html">About me</a>
-                </p>
-                <p>
-                    <a class="footerMainBox_nav" href="contact.html">Contact</a>
-                </p>
+                <p><a class="footerMainBox_nav" href="index.html">Home</a></p>
+                <p><a class="footerMainBox_nav" href="aboutMe.html">About me</a></p>
+                <p><a class="footerMainBox_nav" href="contact.html">Contact</a></p>
             </div>
         </div>
     </footer>
